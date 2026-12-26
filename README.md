@@ -188,3 +188,7 @@ npm run build:playable # single-file playable in dist-playable/ plus docs/PLAYAB
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, typecheck, tests and the build on every push and pull request.
+
+## Related projects
+
+- [juice-lab-unity](https://github.com/Yana205/juice-lab-unity): the Unity 6 and HLSL twin of this reward moment, with artist tools. [Play the WebGL build](https://yana205.github.io/juice-lab-unity/).
