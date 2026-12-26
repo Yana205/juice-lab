@@ -136,7 +136,7 @@ Current size: about 671 KB (198 KB gzipped) against a 5 MB budget. The generated
 
 ## How this maps to Unity
 
-This project is web tech. It shows game-feel, shader and tooling thinking, and it is not evidence of Unity skills on its own. A Unity and HLSL version of the same reward moment is being built as a separate project (`juice-lab-unity`). The concepts map like this:
+This project is web tech. It shows game-feel, shader and tooling thinking, and it is not evidence of Unity skills on its own. A Unity and HLSL version of the same reward moment lives in a separate project: [juice-lab-unity](https://github.com/Yana205/juice-lab-unity) ([play the WebGL build](https://yana205.github.io/juice-lab-unity/)). The concepts map like this:
 
 | Here | Unity equivalent |
 | --- | --- |
