@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-26",
+  "environment": "Chromium 158 browser on macOS, Apple M1 Pro (ANGLE Metal), 120 Hz display, production build served by vite preview",
+  "method": "await juiceLab.stage.benchmark(ms, true) in the console: loops the reward moment and records every frame interval (ticker), CPU ms for update plus render submit, real GL draw calls (wrapped context) and live particles.",
+  "caveat": "Desktop-class GPU, not a phone. The machine was running other heavy jobs during the session (load average 20 to 40), so treat fps and worst-frame numbers as indicative. Draw calls and particle counts are exact.",
+  "phoneSizedRegion": {
+    "viewport": "390x796 CSS px canvas at 2x render scale (phone-sized region in a desktop browser)",
+    "idle": { "avgFps": 120, "avgCpuMs": 0.21, "maxCpuMs": 3.3, "worstFrameMs": 13.2, "drawCalls": 1, "particles": 0, "sprites": 106 },
+    "Flat": { "avgFps": 120.01, "avgCpuMs": 0.3, "maxCpuMs": 3.8, "worstFrameMs": 10.4, "drawCalls": 3, "particles": 0, "sprites": 101 },
+    "Casual mobile": { "avgFps": 119.99, "avgCpuMs": 0.4, "maxCpuMs": 7.5, "worstFrameMs": 11.3, "drawCalls": 7, "particles": 72, "sprites": 179 },
+    "Over the top": { "avgFps": 120, "avgCpuMs": 0.42, "maxCpuMs": 3.0, "worstFrameMs": 10.3, "drawCalls": 7, "particles": 280, "sprites": 391 }
+  },
+  "desktop": {
+    "viewport": "1172x710 CSS px canvas at 2x render scale, measured while the machine was under heavier load",
+    "Flat": { "avgFps": 116.5, "avgCpuMs": 1.17, "drawCalls": 5, "note": "before the invisible rays quad was skipped, now 3" },
+    "Casual mobile": { "avgFps": 119.5, "avgCpuMs": 1.14, "worstFrameMs": 17.3, "drawCalls": 7, "particles": 72 },
+    "Over the top": { "avgFps": 118.57, "avgCpuMs": 1.47, "worstFrameMs": 40.2, "drawCalls": 7, "particles": 280 }
+  },
+  "optimizations": {
+    "batching": {
+      "what": "Force small Graphics panels into the sprite batch (GraphicsContext.batchMode = 'batch')",
+      "before": { "drawCallsIdle": 13 },
+      "after": { "drawCallsIdle": 1 }
+    },
+    "firstOpenHitch": {
+      "what": "Longest CPU frame during the first chest open after a fresh page load",
+      "withoutPrewarm": { "maxCpuMs": [140.7, 397.2], "note": "two runs with ?prewarm=0, the second while the machine was heavily loaded; an earlier dev-server run measured 158.8" },
+      "withPrewarm": { "maxCpuMs": 3.4, "worstFrameMs": 12.5, "note": "one clean run; a later run during heavy machine load was unusable (idle itself dropped to 40 fps)" }
+    }
+  },
+  "playable": {
+    "viewport": "390x796 CSS px at 2x (phone-sized region in a desktop browser)",
+    "renderer": "webgl",
+    "resolution": 2,
+    "atlas": { "width": 2048, "height": 512, "sprites": 21, "gpuBytes": 4194304 },
+    "drawCallsIdle": 1,
+    "drawCallsPeak": 7,
+    "particlesPeak": 72,
+    "particleBudget": 700,
+    "networkRequests": "0 (the HTML file is the only request, checked in the browser network log)"
+  },
+  "realPhone": "NOT MEASURED YET. Slot for a mid-range Android phone: device, browser, fps and worst frame for Casual mobile and Over the top."
+}

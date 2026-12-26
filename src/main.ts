@@ -42,6 +42,8 @@ async function boot(): Promise<void> {
     host: document.getElementById('stage')!,
     game,
     juice: () => store.config,
+    // ?prewarm=0 skips the shader warm-up, to measure the first-open hitch it removes.
+    prewarm: new URLSearchParams(location.search).get('prewarm') !== '0',
   });
 
   // First-run coaching line: goes away after the first merge, and stays away.

@@ -192,3 +192,27 @@ describe('reward timeline', () => {
     expect(tl.get('coinFly')!.start).toBe(burst.start + burst.dur);
   });
 });
+
+describe('documented timing', () => {
+  // README.md and docs/BREAKDOWN.md print this table. If it changes, update them.
+  it('Casual mobile matches the published table', () => {
+    const tl = buildRewardTimeline(PRESETS['Casual mobile']);
+    const table = tl.cues.map((c) => [c.id, c.start, c.start + c.dur]);
+    expect(table).toEqual([
+      ['anticipation', 0, 620],
+      ['crouch', 620, 730],
+      ['pop', 730, 990],
+      ['hitStop', 730, 790],
+      ['flash', 730, 890],
+      ['shake', 730, 1110],
+      ['rays', 730, 1050],
+      ['burst', 730, 1250],
+      ['coinFly', 1250, 1986],
+      ['counter', 1550, 1986],
+      ['reveal', 1100, 1850],
+      ['hold', 1986, 2436],
+      ['outro', 2436, 2916],
+    ]);
+    expect(tl.total).toBe(2916);
+  });
+});

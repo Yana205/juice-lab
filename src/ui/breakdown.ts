@@ -49,8 +49,8 @@ function coinDiagram(): Node {
       <path d="M160 96 Q 60 120 30 27"/><path d="M262 84 Q 180 -10 30 27"/><path d="M300 110 Q 220 150 30 27"/>
     </g>
     <g fill="#ffc94d" stroke="#2a1b3d" stroke-width="2.5"><circle cx="160" cy="96" r="8"/><circle cx="262" cy="84" r="8"/><circle cx="300" cy="110" r="8"/></g>
-    <text x="232" y="60" fill="#e89a2b" font-size="11" font-family="system-ui">1 ballistic</text>
-    <text x="84" y="92" fill="#5fd8a4" font-size="11" font-family="system-ui">2 homing bezier</text>
+    <text x="266" y="150" fill="#e89a2b" font-size="11" font-family="system-ui">1 ballistic</text>
+    <text x="24" y="150" fill="#5fd8a4" font-size="11" font-family="system-ui">2 homing bezier</text>
   </svg>`;
   return tpl.content.firstElementChild!;
 }

@@ -332,8 +332,11 @@ export class Hud {
       this.walletText.text = coins.toLocaleString('en-US');
     }
     this.walletPunch = Math.max(0, this.walletPunch - dtMs / 160);
-    const wp = 1 + 0.22 * cubicOut(this.walletPunch);
-    this.wallet.scale.set(wp);
+    // Punch the coin icon and the number, not the pill, so nothing leaves the screen.
+    const wp = cubicOut(this.walletPunch);
+    const coinSize = this.s.layout.wallet.h * 1.05;
+    this.walletCoin.width = this.walletCoin.height = coinSize * (1 + 0.35 * wp);
+    this.walletText.scale.set(1 + 0.14 * wp);
 
     const energyLabel = `${st.energy}/${ENERGY_MAX}`;
     if (this.energyText.text !== energyLabel) this.energyText.text = energyLabel;

@@ -99,6 +99,7 @@ export class RewardMoment {
     this.dissolve.mesh.visible = on;
     this.dissolve.uniforms.uProgress = 0;
     this.rays.uniforms.uAlpha = 0;
+    this.rays.mesh.visible = on;
     this.label.text = on ? 'Tap to open' : '';
     this.label.alpha = on ? 0.001 : 0;
   }
@@ -501,6 +502,8 @@ export class RewardMoment {
     const r = this.rays.uniforms;
     r.uTime = this.time / 1000;
     r.uIntensity = j.glowIntensity;
+    // An invisible quad still costs a draw call and full-screen overdraw: skip it.
+    this.rays.mesh.visible = r.uAlpha > 0.002;
     const d = this.dissolve.uniforms;
     d.uEdgeWidth = j.dissolveEdgeWidth;
     const [cr, cg, cb] = hexToRgb(j.dissolveEdgeColor);

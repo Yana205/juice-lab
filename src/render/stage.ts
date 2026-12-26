@@ -53,6 +53,8 @@ export interface StageOptions {
   host: HTMLElement;
   game: Game;
   juice: () => JuiceConfig;
+  /** Set false to skip the load-time shader warm-up (to measure what it buys). */
+  prewarm?: boolean;
   /** Called on the first user gesture (the playable uses it to start its timer). */
   onFirstInput?: () => void;
 }
@@ -172,7 +174,7 @@ export class Stage {
     });
 
     this.layout();
-    this.prewarm();
+    if (opts.prewarm !== false) this.prewarm();
     app.renderer.on('resize', () => this.layout());
     new ResizeObserver(() => app.queueResize()).observe(opts.host);
     this.hookDrawCalls();
