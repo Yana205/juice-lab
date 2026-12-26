@@ -2,7 +2,7 @@
 
 A small playable merge game plus a live game-feel workbench: open a reward chest, then switch every layer of "juice" on and off and tune it while it plays.
 
-**Live demo:** https://juice-lab-yana.vercel.app
+**Live demo:** https://yana205.github.io/juice-lab/
 
 Built with TypeScript, PixiJS v8 and hand-written GLSL. No backend, no image files, no audio files.
 

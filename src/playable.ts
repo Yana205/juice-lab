@@ -15,7 +15,7 @@ import { Stage } from './render/stage';
 import './ui/playable.css';
 
 /** Where the call to action goes. Ad networks replace this with their own click API. */
-const CTA_URL = 'https://juice-lab-yana.vercel.app';
+const CTA_URL = 'https://yana205.github.io/juice-lab/';
 const FROM = 12; // cell of the item the pointer drags
 const TO = 13; // its match
 
